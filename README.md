@@ -132,7 +132,7 @@ The data persists between executions. Running the registration example again wit
 | `readers.txt` | Stores persistent reader records. |
 | `main.py` | Optional entry point created from the example above. |
 
-![UML Design of Library Management System Project](/UML for Library Application.png)
+![UML Design of Library Management System Project](/UML.png)
 ## File Storage Format
 
 The application uses plain-text records with comma-separated fields, without headers.
