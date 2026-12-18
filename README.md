@@ -42,7 +42,6 @@ Place the Python modules inside the `entity_classes/` directory because the impl
 ```text
 library-management-system/
 ├── entity_classes/
-│   ├── __init__.py
 │   ├── book.py
 │   ├── person.py
 │   ├── reader.py
@@ -54,12 +53,14 @@ library-management-system/
 └── README.md
 ```
 
-Create an empty `__init__.py` if it does not already exist. The two storage files must also exist before running the application because its current file-handling methods open them in read mode before writing.
+Create an empty `__init__.py` since it does not already exist. The two storage files must also exist before running the application because its current file-handling methods open them in read mode before writing.
 
 On macOS or Linux, run the following commands from the project root:
 
 ```bash
-touch entity_classes/__init__.py books.txt readers.txt
+touch entity_classes/__init__.py
+
+touch ./{books,readers}.txt
 ```
 
 These commands create missing files without overwriting existing records.
@@ -131,6 +132,7 @@ The data persists between executions. Running the registration example again wit
 | `readers.txt` | Stores persistent reader records. |
 | `main.py` | Optional entry point created from the example above. |
 
+![UML Design of Library Management System Project](/UML for Library Application.png)
 ## File Storage Format
 
 The application uses plain-text records with comma-separated fields, without headers.
@@ -165,9 +167,9 @@ A value of `-1` represents either an available book (no current reader) or an em
 
 This is an educational project under development.
 
-- Book returns and reader lookup are not yet fully functional: `Reader.set_checkedOutBooks()` is missing, and the reader-record parser splits the borrowing list at its internal commas.
-- IDs are assigned based on the number of stored records; deleting records can cause ID collisions. A more robust ID-generation strategy is needed.
-- Duplicate detection uses substring matching rather than exact field comparison.
-- The text storage format does not escape commas in names or titles. A structured format such as JSON or properly quoted CSV would improve reliability.
+- Even though it has a service to both check-in and check-out the books in library, that progress has not been specialized with a pair of attributes: borrow_start_time and expected_returned_time. That may be part of the future work.
+- IDs are assigned based on the number of stored records; deleting records can cause ID collisions. A more robust ID-generation strategy is needed whereas relational database is able to handle on UUID types, such as IDENTITY, SEQUENCE, etc.
+- Duplicate detection uses substring matching rather than exact field comparison that may cause occupied space to store the same object.
+- The text storage format does not escape commas in names or titles. A structured format such as JSON or properly quoted CSV would improve reliability and additionally allow to analyze the tracks of book flow.
 - The reader lookup currently uses `eval()`; it should be replaced with safe parsing before reading any untrusted data. Use only trusted local storage files until it is fixed.
-- No interactive CLI or graphical interface is included in the current source files.
+- Another drawback of current version of that project is lacking of functionality regarding user-friendly interface, since no interactive CLI or graphical interface is included in the current source files.
